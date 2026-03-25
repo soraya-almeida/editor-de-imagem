@@ -1,0 +1,150 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", Arial, sans-serif;
+  background: #0f172a;
+  color: #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+}
+
+h1 {
+  margin: 20px 0;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.format {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.format button {
+  background: #1e293b;
+  border: 1px solid #334155;
+  color: #e2e8f0;
+  padding: 10px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.format button:hover {
+  background: #334155;
+  transform: translateY(-2px);
+}
+
+#upload {
+  margin-bottom: 15px;
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  background: #1e293b;
+  color: white;
+}
+
+.editor {
+  width: 100%;
+  max-width: 900px;
+  height: 500px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #020617;
+}
+
+canvas {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 12px;
+  border: 2px solid #1e293b;
+  background: black;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+.controls {
+  margin-top: 20px;
+  background: #1e293b;
+  padding: 20px;
+  border-radius: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  max-width: 900px;
+}
+
+/* ESTILO DO TEXTAREA */
+#text {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  background: #0f172a;
+  color: white;
+  font-family: inherit;
+  resize: vertical;
+  min-height: 80px;
+}
+
+.controls input[type="color"],
+.controls select {
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  background: #0f172a;
+  color: white;
+  min-width: 140px;
+}
+
+.controls button {
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  border: none;
+  padding: 10px 16px;
+  border-radius: 10px;
+  color: white;
+  cursor: pointer;
+  transition: 0.2s;
+  font-weight: 500;
+}
+
+.controls button:hover {
+  transform: translateY(-2px);
+  opacity: 0.9;
+}
+
+.batch-controls {
+  margin: 15px 0;
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+}
+
+.batch-controls button {
+  background: #334155;
+  border: none;
+  padding: 10px;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+}
+
+#sizeInfo { margin-top: 10px; font-size: 14px; opacity: 0.7; }
+
+@media (max-width: 768px) {
+  .controls { flex-direction: column; align-items: stretch; }
+}

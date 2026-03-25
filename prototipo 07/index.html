@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Editor de Fotos PRO</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Editor de Fotos</h1>
+
+<div class="format">
+  <button onclick="setFormat('square')">Feed (1:1)</button>
+  <button onclick="setFormat('story')">Story (9:16)</button>
+  <button onclick="setFormat('landscape')">Horizontal (16:9)</button>
+</div>
+
+<input type="file" id="upload" multiple accept="image/*">
+
+<div class="editor">
+  <canvas id="canvas"></canvas>
+</div>
+
+<div class="controls">
+  <textarea id="text" placeholder="Digite seu texto (até 150 caracteres)" maxlength="150" rows="3"></textarea>
+
+  <select id="font">
+    <option value="Arial">Arial</option>
+    <option value="Impact">Impact</option>
+    <option value="Verdana">Verdana</option>
+  </select>
+  <div class="stroke-control" style="display: flex; align-items: center; gap: 8px; background: #0f172a; padding: 5px 12px; border-radius: 8px;">
+  <label for="strokeWeight" style="font-size: 12px; color: #94a3b8;">Contorno:</label>
+  <input type="range" id="strokeWeight" min="0" max="10" value="2" step="0.5" oninput="draw()">
+</div>
+
+  <input type="color" id="color">
+
+  <button onclick="addText()">Adicionar Texto</button>
+  <button onclick="centerText()">Centralizar</button>
+  <button onclick="zoomIn()">Aumentar</button>
+  <button onclick="zoomOut()">Diminuir</button>
+  <button onclick="download()">Baixar</button>
+
+  <div class="resolutions">
+    <select id="resolution">
+      <option value="720">720p (HD)</option>
+      <option value="1080" selected>1080p (Full HD)</option>
+      <option value="1440">1440p (2K)</option>
+      <option value="2160">2160p (4K)</option>
+    </select>
+  </div>
+</div>
+
+<div class="batch-controls">
+  <button onclick="prevImage()">⬅️ Anterior</button>
+  <span id="counter">0 / 0</span>
+  <button onclick="nextImage()">Próxima ➡️</button>
+</div>
+
+<button onclick="downloadZip()">Baixar Tudo (ZIP)</button>
+
+<p id="sizeInfo"></p>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
